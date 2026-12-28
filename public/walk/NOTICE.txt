@@ -1,0 +1,14 @@
+Bahir Dar street geometry, version 1
+
+© OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+This adapted street and building database is available under the Open Database License 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Source: Ethiopia extract from Geofabrik, data timestamp 2026-12-27T21:21:36Z.
+https://download.geofabrik.de/africa/ethiopia.html
+The unchanged input file had MD5 b1a46b2bcdf114e0a6af343560846919.
+This is a filtered projection of ways. Widths and heights include estimates.
+The index and JSON cells are the machine-readable adapted database.
+See scripts/build-walk.py for the transformation. The ODbL applies to the map
+database. No street recordings or reconstructed meshes are bundled.

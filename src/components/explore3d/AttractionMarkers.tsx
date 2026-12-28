@@ -1,6 +1,6 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Html } from '@react-three/drei'
+import { SceneLabel } from './SceneLabel'
 import * as THREE from 'three'
 import { latLngToLocal } from '@/lib/geo3d'
 import type { Place } from '@/types/place'
@@ -63,14 +63,7 @@ function Marker({
         <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.2} />
       </mesh>
       {(selected || place.featured) && (
-        <Html distanceFactor={18} position={[0, 1.1, 0]} center>
-          <div
-            className="pointer-events-none max-w-[140px] rounded-md bg-white/95 px-2 py-1 text-center text-[11px] font-medium text-slate-800 shadow-lg ring-1 ring-black/5 dark:bg-slate-900/95 dark:text-slate-100"
-            style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
-          >
-            {place.name}
-          </div>
-        </Html>
+        <SceneLabel text={place.name} lift={1.1} distance={18} />
       )}
     </group>
   )

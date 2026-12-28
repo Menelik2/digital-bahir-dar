@@ -1,7 +1,8 @@
-import { Suspense, useEffect } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
 import { OrbitControls, Sky, Environment, PerspectiveCamera, Stars } from '@react-three/drei'
 import * as THREE from 'three'
+import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js'
 import { Terrain } from './Terrain'
 import { Water } from './Water'
 import { OsmBuildings } from './OsmBuildings'
@@ -12,6 +13,24 @@ import type { Place } from '@/types/place'
 import type { HeightGrid } from '@/services/elevation3d'
 import type { OsmBuilding } from '@/services/osmBuildings'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
+
+// A failed remote HDR must not take the tour or Street walk button down with it.
+function ParkLighting() {
+  const [map, setMap] = useState<THREE.DataTexture>()
+  useEffect(() => {
+    let cancelled = false
+    let held: THREE.DataTexture | undefined
+    const url = 'https://raw.githack.com/pmndrs/drei-assets/456060a26bbeb8fdf79326f224b6d99b8bcce736/hdri/rooitou_park_1k.hdr'
+    new HDRLoader().loadAsync(url).then(texture => {
+      if (cancelled) return texture.dispose()
+      texture.mapping = THREE.EquirectangularReflectionMapping
+      held = texture
+      setMap(texture)
+    }).catch(() => { /* existing hemisphere and sun lights work offline */ })
+    return () => { cancelled = true; held?.dispose() }
+  }, [])
+  return map ? <Environment map={map} environmentIntensity={0.35} /> : null
+}
 
 type Props = {
   places: Place[]
@@ -126,7 +145,7 @@ export function Explore3DScene({
       ) : (
         <>
           <Sky sunPosition={[80, 40, 20]} turbidity={4} rayleigh={1.2} mieCoefficient={0.005} />
-          <Environment preset="park" environmentIntensity={0.35} />
+          <ParkLighting />
           <fog attach="fog" args={['#a8c8e0', 80, 520]} />
         </>
       )}

@@ -425,7 +425,7 @@ export default function PlaceDetailsPage() {
             {reviewsLoading && <Loader2 className="mx-auto my-4 h-6 w-6 animate-spin text-[#078930]" />}
             <div className="mt-3 space-y-2">
               {reviews.map((r) => (
-                <ReviewCard key={r.id} review={r} />
+                <ReviewCard key={r.id} review={r} placeId={place.id} />
               ))}
             </div>
           </section>

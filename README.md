@@ -9,6 +9,14 @@ Production-oriented smart city platform for **Bahir Dar, Ethiopia**: tourism, na
 
 ---
 
+## Street walk
+
+Choose **Street walk** in the 3D tour or open `/explore-3d?mode=walk`. Start on Giorgis Road and explore on foot with keyboard or touch controls. The map uses OpenStreetMap geometry and illustrative scenery.
+
+- [Download the offline walk](preview/Bahir-Dar-Offline.html) using GitHub’s **Download raw file** button and open it in a WebGL 2 browser.
+- [Controls, data attribution and video reconstruction](docs/STREET-WALK.md)
+- [Codex setup and tests](docs/CODEX-STREET-WALK.md)
+
 ## Stack
 
 | Layer | Tech |

@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import {
   ArrowLeft,
   Compass,
+  Footprints,
   Landmark,
   Loader2,
   MapPin,
@@ -23,6 +24,8 @@ import { BAHIR_DAR_CENTER } from '@/constants'
 import { fetchSrtmHeightGrid, type HeightGrid } from '@/services/elevation3d'
 import { fetchOsmBuildings, type OsmBuilding } from '@/services/osmBuildings'
 
+const Walk = lazy(() => import('@/components/explore3d/walk/Walk'))
+
 const TOUR_SLUGS_HINT = [
   'blue-nile-falls',
   'tis-isat',
@@ -36,7 +39,14 @@ const TOUR_SLUGS_HINT = [
 ]
 
 export default function Explore3DPage() {
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const walking = searchParams.get('mode') === 'walk'
+  const setWalking = (enabled: boolean) => {
+    const next = new URLSearchParams(searchParams)
+    if (enabled) next.set('mode', 'walk')
+    else next.delete('mode')
+    setSearchParams(next, { replace: true })
+  }
   const { data: attractions = [], isLoading: loadingAttr } = usePlaces('attraction')
   const { data: hotels = [], isLoading: loadingHotels } = usePlaces('hotel')
   const loading = loadingAttr || loadingHotels
@@ -60,6 +70,7 @@ export default function Explore3DPage() {
   const [buildingsStatus, setBuildingsStatus] = useState<'loading' | 'ready' | 'fallback'>('loading')
 
   useEffect(() => {
+    if (walking || terrainStatus !== 'loading') return
     let cancelled = false
     ;(async () => {
       try {
@@ -75,9 +86,10 @@ export default function Explore3DPage() {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [walking, terrainStatus])
 
   useEffect(() => {
+    if (walking || buildingsStatus !== 'loading') return
     let cancelled = false
     ;(async () => {
       try {
@@ -93,7 +105,7 @@ export default function Explore3DPage() {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [walking, buildingsStatus])
 
   const tourStops = useMemo(() => {
     const scored = places.map((p) => {
@@ -233,6 +245,10 @@ export default function Explore3DPage() {
     }
   }, [searchParams, loading, places, flyToFalls, onSelect])
 
+  if (walking) {
+    return <Walk night={night} onNight={() => setNight(v => !v)} onExit={() => setWalking(false)} />
+  }
+
   return (
     <div className="relative h-dvh w-full overflow-hidden bg-slate-900">
       <div className="absolute inset-0">
@@ -322,7 +338,11 @@ export default function Explore3DPage() {
         </div>
       </header>
 
-      <div className="pointer-events-none absolute left-3 top-16 z-20 flex flex-col gap-1 sm:top-[4.5rem]">
+      <div className="pointer-events-none absolute left-3 top-28 min-[420px]:top-16 z-20 flex flex-col gap-1 sm:top-[4.5rem]">
+        <Button size="sm" className="pointer-events-auto mb-1 self-start bg-emerald-700 text-white shadow-md"
+          onClick={() => setWalking(true)}>
+          <Footprints className="h-4 w-4" /> Street walk
+        </Button>
         <span className="rounded-full bg-black/45 px-2 py-0.5 text-[10px] text-white/90 backdrop-blur">
           Terrain:{' '}
           {terrainStatus === 'loading'

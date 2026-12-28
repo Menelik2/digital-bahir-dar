@@ -16,7 +16,9 @@
     "typecheck": "tsc --noEmit",
     "test": "npm run smoke",
     "icons": "python3 scripts/generate-pwa-icons.py",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "test:walk": "node --experimental-strip-types --test scripts/test-walk.mjs",
+    "preview:walk": "node scripts/preview-walk.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.0.0",

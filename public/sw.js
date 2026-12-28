@@ -30,6 +30,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url)
   if (
+    url.pathname.startsWith('/walk/') || // use bounded browser HTTP cache for streamed assets
     url.pathname.startsWith('/api') ||
     url.hostname.includes('supabase') ||
     url.hostname.includes('googleapis') ||

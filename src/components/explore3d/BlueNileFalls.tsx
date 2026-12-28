@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Html } from '@react-three/drei'
+import { SceneLabel } from './SceneLabel'
 import * as THREE from 'three'
 import { BLUE_NILE_FALLS, BLUE_NILE_FALLS_LOCAL } from '@/lib/geo3d'
 
@@ -68,12 +68,7 @@ export function BlueNileFalls({ night, selected, onSelect }: Props) {
           emissiveIntensity={selected ? 0.7 : 0.4}
         />
       </mesh>
-      <Html distanceFactor={28} position={[0, 6.4, 0]} center>
-        <div className="pointer-events-none rounded-md bg-cyan-900/90 px-2 py-1 text-center text-[11px] font-semibold text-white shadow-lg">
-          {BLUE_NILE_FALLS.name}
-          <span className="block text-[10px] font-normal opacity-90">{BLUE_NILE_FALLS.nameAm}</span>
-        </div>
-      </Html>
+      <SceneLabel text={BLUE_NILE_FALLS.name + '\n' + BLUE_NILE_FALLS.nameAm} lift={6.4} distance={28} landmark />
     </group>
   )
 }
